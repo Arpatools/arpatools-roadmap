@@ -132,8 +132,6 @@ Einzelne Einstellungen darin:
   liest.
 - **FTP-Server und Seller-ID:** die Verbindung zu SellerLogic.
 
-> der Registerkarte Allgemein aber nicht gefunden; eventuell unter Kosten & Preise oder entfallen.
-
 ### Erweitert (API): weitere Felder
 
 Auf der neuen Oberfläche zusätzlich sichtbar, in der bisherigen Fassung nicht dokumentiert:

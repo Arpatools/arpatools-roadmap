@@ -323,8 +323,6 @@ Aufträge aller Kunden. Klicken Sie auf **Aufträge laden**.
 - **Alle markieren:** markiert alle angezeigten Aufträge.
 - **Rechnung erstellen:** erstellt Sammelrechnungen für die markierten Aufträge.
 
-> nicht bestätigt; vermutlich ein Schnellweg, der markieren und erstellen in einem Schritt zusammenfasst.
-
 In der Liste erscheinen alle Aufträge, die infrage kommen. Bedingungen: die konfigurierte Zahlungsart,
 der Status **Verpackt und Versendet**, und das leere Feld `arpa_rechnungsnummer`. Andere Lieferstatus
 (Teilgeliefert, Ausstehend, Lieferschein erstellt) werden nicht berücksichtigt.
