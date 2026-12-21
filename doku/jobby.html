@@ -1597,6 +1597,10 @@ der <a href="sammelrechnung.html">Sammelrechnung-Dokumentation</a>.</p>
 <li><strong>Kunde:</strong> ein bestimmter Kunde oder alle Sammelabrechnungskunden.</li>
 <li><strong>Intervall ignorieren:</strong> führt den Lauf sofort aus, ohne das Kundenintervall zu prüfen.</li>
 </ul>
+<p>Scheitert die Sammelrechnung eines Kunden, rechnet die Aktion die übrigen Kunden trotzdem ab. Der Lauf
+endet danach als fehlgeschlagen, und die Fehlermeldung nennt jeden betroffenen Kunden mit Grund.
+Meldet die Datenbank bei drei Kunden hintereinander einen Fehler, bricht die Aktion ab, weil die
+Ursache dann meist nicht beim Kunden liegt, sondern zum Beispiel an der Datenbankverbindung.</p>
 <h3 id="netstock">Netstock</h3>
 <p>Die Aktion Netstock stößt den Datenexport an das externe Bestandsplanungssystem Netstock an. Details zum
 Tool in der <a href="netstock.html">Netstock-Dokumentation</a>.</p>

@@ -247,6 +247,13 @@ Optionen: Auflisten (Standard) oder Nicht auflisten. Nur aktiv, wenn die Abrechn
 „Einzelaufstellung als CSV" gewählt ist. Steuert, ob Positionen mit einem Betrag von 0 € in der
 CSV-Datei erscheinen.
 
+Bei „Nicht auflisten" fallen Positionen mit 0 € oder 100 % Rabatt auch aus der Sammelrechnung selbst
+heraus. Bestehen alle Aufträge eines Kunden nur aus solchen Positionen, bleibt nichts abzurechnen:
+Für diesen Kunden entsteht dann keine Sammelrechnung, seine Aufträge bleiben offen, und das
+[Anwendungsprotokoll](/doku/arpatools#einstellungen-und-anwendungsprotokoll) nennt Kunde und Aufträge
+mit einer Warnung. Alle anderen Kunden werden normal abgerechnet. Sollen auch solche Aufträge eine
+Sammelrechnung bekommen, stellen Sie die Option auf „Auflisten".
+
 ### Ohne Versand abgeschlossene Aufträge
 
 Aufträge, die ohne Versand abgeschlossen sind, können optional mit abgerechnet werden.
