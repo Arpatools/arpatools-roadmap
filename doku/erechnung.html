@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Rechnung – Dokumentation – ArpaTools</title>
+<meta name="description" content="Sie können eine Rechnung in der JTL-Wawi von Hand prüfen lassen, bevor sie zum Kunden geht. Dafür klicken Sie an der Rechnung einen Workflow an. Kurz darauf bekommen Sie eine Mail mit dem Ergebnis.">
+<link rel="canonical" href="https://arpatools.github.io/arpatools-roadmap/doku/erechnung.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  // Vor dem ersten Zeichnen setzen, sonst blitzt das dunkle Standardthema auf.
+  try {
+    var stored = localStorage.getItem('theme');
+    if (stored) document.documentElement.dataset.theme = stored;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">ArpaTools</span>
+      <span class="brand-tagline">Roadmap und Änderungsverlauf</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="../index.html">Roadmap</a>
+      <a class="nav-link" href="../changelog.html">Änderungen</a>
+      <a class="nav-link is-active" href="../doku/index.html">Dokumentation</a>
+      <a class="nav-link" href="https://arpatools.com">Website</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Helle Darstellung einschalten"><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="button button-primary button-download" href="https://arpatools-releases.fsn1.your-objectstorage.com/arpatools_6.0.0.msi"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Aktuelle Version herunterladen</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <article class="doc-page rise">
+    <a class="breadcrumb" href="../doku/index.html"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Dokumentation</a>
+    <h1>E-Rechnung</h1>
+    <p class="badges"><span class="badge">E-Rechnung</span></p>
+    <div class="doc-body">
+    <details class="doc-toc" data-doc-toc open>
+      <summary class="doc-toc-title">Auf dieser Seite<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></summary>
+      <ul>
+        <li class="doc-toc-level-2"><a href="#rechnung-aus-der-wawi-prüfen-lassen">Rechnung aus der Wawi prüfen lassen</a></li>
+        <li class="doc-toc-level-3"><a href="#was-sie-in-der-mail-bekommen">Was Sie in der Mail bekommen</a></li>
+        <li class="doc-toc-level-3"><a href="#einmalig-einrichten-einrichtungsservice">Einmalig einrichten (Einrichtungsservice)</a></li>
+        <li class="doc-toc-level-3"><a href="#im-alltag">Im Alltag</a></li>
+        <li class="doc-toc-level-3"><a href="#gut-zu-wissen">Gut zu wissen</a></li>
+        <li class="doc-toc-level-2"><a href="#workflow-für-den-versand-warten-und-testen">Workflow für den Versand: Warten und Testen</a></li>
+        <li class="doc-toc-level-3"><a href="#ein-workflow-genügt-auf-datei-warten">Ein Workflow genügt: „Auf Datei warten“</a></li>
+        <li class="doc-toc-level-3"><a href="#den-versand-testen-testmodus">Den Versand testen: „Testmodus“</a></li>
+        <li class="doc-toc-level-2"><a href="#maildatum-in-der-wawi">Maildatum in der Wawi</a></li>
+        <li class="doc-toc-level-3"><a href="#einstellen">Einstellen</a></li>
+        <li class="doc-toc-level-3"><a href="#wenn-der-schalter-aus-ist">Wenn der Schalter aus ist</a></li>
+        <li class="doc-toc-level-3"><a href="#wann-arpatools-das-maildatum-setzt">Wann ArpaTools das Maildatum setzt</a></li>
+      </ul>
+    </details>
+    <div class="prose">
+      <h2 id="rechnung-aus-der-wawi-prüfen-lassen">Rechnung aus der Wawi prüfen lassen</h2>
+<p>Sie können eine Rechnung in der JTL-Wawi von Hand prüfen lassen, bevor sie zum Kunden geht. Dafür klicken Sie an der
+Rechnung einen Workflow an. Kurz darauf bekommen Sie eine Mail mit dem Ergebnis. Dabei wird nichts an den Kunden
+geschickt, nichts angehalten und nichts in der Wawi geändert.</p>
+<h3 id="was-sie-in-der-mail-bekommen">Was Sie in der Mail bekommen</h3>
+<p>Die Mail geht an Ihre Adresse als Wawi-Benutzer. Der Betreff nennt die Rechnungsnummer und das Ergebnis:</p>
+<ul>
+<li><strong>gültig</strong>: Die Rechnung ist in Ordnung.</li>
+<li><strong>gültig mit Hinweisen</strong>: Die Rechnung ist verwendbar, die Prüfung hat aber Hinweise.</li>
+<li><strong>gültig nach Reparatur</strong>: Die XML der Rechnung ist gültig, in der PDF war nur die Angabe <code>fx:Version</code> leer oder falsch (sie sagt,
+welche ZUGFeRD-Version die PDF enthält). Beim Versand über ArpaTools wird das repariert. Die Prüfung selbst ändert
+nichts, angehängt ist das Original.</li>
+<li><strong>ungültig</strong>: Die Rechnung besteht die Prüfung nicht. Die Gründe stehen in der Mail.</li>
+</ul>
+<p>An der Mail hängen der Prüfbericht als HTML-Datei und die geprüfte Rechnung; eine Rechnung, die zu groß zum Prüfen war,
+hängt nicht an. Ein Beispiel für den Betreff:
+<code>E-Rechnung RE202611167: gültig</code>.</p>
+<p>Die geprüfte Datei wird danach aus dem Prüfordner gelöscht. Sie bekommen den Bericht also genau einmal. Ließ er sich nicht verschicken, wird die
+Datei trotzdem gelöscht, und der Job steht als fehlgeschlagen.</p>
+<h3 id="einmalig-einrichten-einrichtungsservice">Einmalig einrichten (Einrichtungsservice)</h3>
+<p>Die Einrichtung in der Wawi übernimmt in der Regel der Einrichtungsservice der go eCommerce GmbH. Sie läuft in drei Schritten.</p>
+<ol>
+<li><p><strong>Beispieljobs anlegen.</strong> In ArpaTools unter E-Rechnung, Reiter „Prüfen“, den Knopf „Beispieljob anlegen“ wählen. Im
+Dialog legen zwei Häkchen fest, welche Jobs entstehen: <strong>Versandjob anlegen</strong> („E-Rechnung prüfen und versenden“) ist
+vorbelegt, <strong>Prüfjob anlegen</strong> („Interne Prüfung“) ist zunächst aus. Für die interne Prüfung setzen Sie das Häkchen beim
+Prüfjob. Ohne gewählten Job lässt sich der Knopf nicht drücken. Wählen Sie nur den Prüfjob, brauchen Sie weder Eingangs-, Ablage- und
+Fehlerordner noch die Fehlermail-Adresse, diese Felder sind dann ausgegraut. „Standardordner anlegen“ trägt dann den Ordner <code>in</code> als Prüfordner ein; das Mailkonto bleibt Pflicht. Das Feld
+<strong>Prüfordner</strong> ist nur aktiv, wenn der Prüfjob gewählt ist. Mit Versandjob ist es mit dem Eingangsordner <code>in</code> vorbelegt. Dann nutzen
+beide Jobs denselben Ordner und dieselbe Speichern-Vorlage in JTL. Wer einen eigenen Ordner für die Prüfung möchte, trägt
+ihn dort ein; er darf nicht der Ablage- oder Fehlerordner sein. Die Jobs sind Beispiele: Prüfen Sie die Einstellungen,
+passen Sie sie an und führen Sie den Ablauf einmal zur Probe aus.
+<strong>Zugriff auf die Ordner:</strong> „Standardordner anlegen“ schützt einen neu angelegten Grundordner, und der Beispieljob schützt
+einen neu angelegten Prüfordner genauso. Diese Ordner sind dann nur für Administratoren, das Systemkonto (SYSTEM) und das
+Windows-Konto freigegeben, unter dem Sie die Jobs einrichten; andere angemeldete Benutzer sehen die Rechnungen nicht. Der
+Workflow läuft zeitverzögert über die Worker-Wawi, die PDF wird also unter deren Konto gespeichert und geprüft, nicht unter
+dem Konto des Sachbearbeiters, der den Workflow auslöst. Speichert die Worker-Wawi oder startet sie ArpaTools unter einem
+anderen Konto, geben Sie diesem Konto die Ordner frei, den Prüfordner eingeschlossen (Rechtsklick auf den Ordner,
+Eigenschaften, Sicherheit). Einen Grundordner, den es schon gibt, ändert ArpaTools nicht; es legt nur die fehlenden
+Unterordner an. Ist ein vorhandener Ordner für alle angemeldeten Benutzer beschreibbar, nur eine Verknüpfung auf einen anderen Ort oder gehört er einem fremden Benutzer,
+warnt ArpaTools Sie davor; die Rechte lässt es unverändert, Sie schränken sie dann selbst ein oder wählen einen anderen Ordner.
+Kann ArpaTools die Rechte nicht setzen, bleibt der Ordner trotzdem bestehen und Sie erhalten eine Warnung.</p>
+<p><img src="../docs/bilder/erechnung-beispieljob-dialog.png" alt="Dialog „Beispieljob anlegen“ mit den Häkchen für Versandjob und Prüfjob, dem Grundordner mit dem Knopf „Standardordner anlegen“ und den Feldern für Eingangs-, Ablage-, Fehler- und Prüfordner" /></p>
+</li>
+<li><p><strong>Rückfalladresse eintragen.</strong> In ArpaTools unter E-Rechnung, Einstellungen, Abschnitt „Prüfung“, das Feld „Rückfalladresse
+für Prüfberichte“ füllen (mehrere Adressen mit <code>;</code> getrennt). Diese Adresse bekommt den Bericht, wenn die Adresse des
+Wawi-Benutzers fehlt oder ungültig ist. War sie ungültig, trägt der Bericht den Hinweis „Adresse aus dem Workflow ungültig“. Bleibt das
+Feld leer und fehlt die Adresse des Benutzers, wird kein Bericht verschickt.</p>
+<p><img src="../docs/bilder/erechnung-einstellungen-pruefung.png" alt="Einstellungen E-Rechnung, Abschnitt Prüfung, mit den Schaltern für die Prüfung, den Grenzen und ganz unten dem Feld „Rückfalladresse für Prüfberichte“" /></p>
+</li>
+<li><p><strong>Workflow in JTL anlegen.</strong> In ArpaTools unter E-Rechnung, Einstellungen, Abschnitt „Workflow-Aufruf“, den Job „Interne
+Prüfung“ wählen. Dort stehen „Programm/Skript“, „Parameter“ und das Template für die Speichern-Vorlage mit je einem
+Kopieren-Knopf. Der Parameter enthält die Adresse des angemeldeten Wawi-Benutzers (<code>mailan</code>). Der Prüfjob lädt nur die
+Datei des Aufrufs (<code>{param:datei}</code> im Filter von „Datei laden“); ändern Sie das nicht in einen Filter wie <code>*.pdf</code>, sonst
+könnte eine fremde Rechnung an diese Adresse gehen. In JTL legen Sie einen
+<strong>manuellen Workflow</strong> an der Rechnung an, mit der Aktion „Ausführen“ und diesen Werten, und stellen die
+Speichern-Vorlage mit dem Template aus dem Abschnitt ein. „Aktion bei vorhandener Datei“ steht auf „Ersetze bestehende
+Datei“. Stellen Sie außerdem über „Ausführungsplan (Zeitverzögert)“ die Option „In <code>&lt;Stunden:Minuten&gt;</code>“ auf 0 Stunden und
+1 Minute. Dann führt die Worker-Wawi den Workflow auf dem Server aus, wo ArpaTools und der Ordner liegen. Ohne diese
+Einstellung läuft ein Workflow an Ihrem Arbeitsplatz, und dort erreicht er weder den Ordner noch ArpaTools. Dafür muss eine
+Worker-Wawi aktiviert sein. Das gilt für den Prüfjob und genauso für den Workflow des Versandjobs. Die Hinweise im Abschnitt „Workflow-Aufruf“ nennen die weiteren Einstellungen. Wählen Sie dort den Prüfjob, zeigt der Abschnitt eine eigene Anleitung für den manuellen Workflow.</p>
+<p><img src="../docs/bilder/erechnung-workflow-pruefjob.png" alt="Abschnitt Workflow-Aufruf mit dem Job „Interne Prüfung“: Dateinamenmuster, Programm/Skript und Parameter mit der Adresse des angemeldeten Wawi-Benutzers, darunter „Auf Datei warten“" /></p>
+</li>
+</ol>
+<p>Der Prüfordner ist derselbe Ordner, in den die Speichern-Vorlage schreibt. Ist er gleich dem Eingangsordner <code>in</code>, reicht die
+Vorlage, die schon für den Versand eingerichtet ist.</p>
+<h3 id="im-alltag">Im Alltag</h3>
+<ol>
+<li>Rechnung in der Wawi öffnen oder in der Liste markieren.</li>
+<li>Den manuellen Workflow „Interne Prüfung“ ausführen.</li>
+<li>Etwa eine Minute warten. Der Workflow ist zeitverzögert eingestellt und läuft über die Worker-Wawi auf dem Server, nicht
+an Ihrem Arbeitsplatz. Danach kommt die Mail mit dem Ergebnis an Ihre Adresse.</li>
+</ol>
+<p>Wenn die Mail ausbleibt, schauen Sie im Jobby-Protokoll nach. Findet der Job die Datei nicht, oder schreibt die Wawi sie noch, wenn die Wartezeit abläuft, bekommen Sie eine Mail mit dem
+Betreff „E-Rechnung: keine Datei zum Prüfen gefunden“, die den Dateinamen und den Namen des Ordners nennt (nicht den ganzen Pfad). Meist stimmt dann der Ordner
+der Speichern-Vorlage nicht mit dem Prüfordner überein. Der Job steht in der Jobliste in diesem Fall als fehlgeschlagen, obwohl
+die Mail rausging. Das ist gewollt. Er steht auch dann als fehlgeschlagen, wenn der Prüfbericht nicht verschickt werden konnte,
+zum Beispiel weil das Mailkonto nicht funktioniert. Ein Prüfergebnis „ungültig“ lässt den Job nicht fehlschlagen.</p>
+<p>Kommt statt des Berichts eine Mail mit dem Betreff „E-Rechnung: Prüfung abgebrochen“, hat der Lauf samt Unterjobs mehr als
+eine Datei geladen. Mit Ihrer Adresse aus dem Workflow darf der Lauf genau eine Datei laden, sonst geht nichts an Sie; die
+Mail nennt die Anzahl, aber keine Datei und keine Rechnung. Stellen Sie den Filter von „Datei laden“ im Prüfjob wieder auf
+<code>{param:datei}</code> und prüfen Sie, ob der Job weitere Jobs mit Dateien startet. Die Dateien bleiben im Ordner liegen, der Job
+steht als fehlgeschlagen.</p>
+<h3 id="gut-zu-wissen">Gut zu wissen</h3>
+<ul>
+<li><p>Der Prüfbericht samt Original-PDF geht an die Adresse, die der Workflow als <code>mailan</code> mitgibt, also an die Mail des Wawi-Benutzers,
+der den Workflow auslöst, oder an die Adresse, die im Workflow steht. Diese Adresse sollte intern sein. Eine Sperre auf die
+eigene Domain gibt es nicht.</p>
+</li>
+<li><p>Mit dieser Adresse darf der Lauf genau eine Datei laden, sonst geht nichts an sie. Lädt der Job mehr als eine Datei (etwa
+mit dem Filter <code>*.pdf</code>), bekommt sie keinen Bericht und keine PDF, sondern einmal die Mail „E-Rechnung: Prüfung abgebrochen“
+ohne Anhang. Die Dateien werden dann nicht gelöscht, und der Job steht als fehlgeschlagen. Das gilt auch, wenn ein Unterjob
+die zweite Datei lädt. Berichte an die Rückfalladresse sind davon nicht betroffen, dorthin geht für jede Datei ein Bericht.</p>
+</li>
+<li><p>Teilen sich Prüf- und Versandjob den Ordner <code>in</code>, löscht eine interne Prüfung auch eine Rechnung, die dort noch liegt. Der
+Beispiel-Versandjob verschiebt nicht verschickte Rechnungen in seinen Fehlerordner; nur ein Versandjob ohne Fehlerordner
+lässt sie nach einem gescheiterten Mailversand für einen neuen Versuch im Ordner <code>in</code> liegen. In der Praxis überschreibt die Speichern-Vorlage
+(„Ersetze bestehende Datei“) die Datei vorher. Wer das ausschließen will, wählt einen eigenen Prüfordner.</p>
+</li>
+<li><p>Nutzt die Prüfung den Eingangsordner <code>in</code> des Versandjobs, kann ein Versandjob, der alle PDFs des Ordners auf einmal
+verarbeitet (Filter wie <code>*.pdf</code>), die Prüfdatei mit versenden, wenn beide gleichzeitig laufen. Der Beispieljob für den
+Versand lädt nur die eine Datei des Aufrufs und ist davon nicht betroffen. Haben Sie so einen Sammeljob, tragen Sie für die
+Prüfung einen eigenen Ordner ein.</p>
+</li>
+<li><p>Die Prüfung läuft mit den Einstellungen der Aktion „E-Rechnung prüfen“ (zum Beispiel Reparatur an oder aus). Ist die
+Reparatur ausgeschaltet, steht bei einer reparierbaren Rechnung ein Hinweis im Bericht.</p>
+</li>
+<li><p>Der Bericht wird nur im Job „Interne Prüfung“ so erzeugt. In einem Versandjob gilt weiter: ungültige Rechnungen werden
+angehalten und die Fehlermail geht an die eingetragene Fehlermail-Adresse.</p>
+</li>
+</ul>
+<h2 id="workflow-für-den-versand-warten-und-testen">Workflow für den Versand: Warten und Testen</h2>
+<p>Diese Einstellungen finden Sie unter E-Rechnung, Einstellungen, Abschnitt „Workflow-Aufruf“. Wählen Sie dort den Versandjob.
+Der Abschnitt erzeugt den Text für das Feld „Parameter“ der JTL-Workflow-Aktion „Ausführen“. Ihre Einstellungen werden dabei
+nicht gespeichert: Beim nächsten Öffnen steht alles wieder auf der Vorgabe, und Sie kopieren den Text jeweils frisch in JTL.
+Bereits angelegte JTL-Workflows laufen unverändert weiter. Wollen Sie das Warten oder den Testmodus nutzen, kopieren Sie den
+neuen Parametertext in den Workflow.</p>
+<p>Die Namen <code>warten</code> und <code>test</code> sind für diese beiden Einstellungen reserviert. Verwenden Sie sie nicht für eigene Angaben im
+Workflow-Aufruf, etwa als Platzhalter <code>{param:test}</code> in einer Mailvorlage. Nutzt ein Job einen der beiden Namen schon als eigenen
+Platzhalter in „Datei laden“, behält er dort seine Bedeutung; dann wird weder gewartet noch getestet, und im Jobby-Protokoll
+steht eine Warnung.</p>
+<p><img src="../docs/bilder/erechnung-workflow-versand.png" alt="Abschnitt Workflow-Aufruf mit dem Versandjob: Parameter mit warten, test und mailan, darunter die Haken „Auf Datei warten“ mit 10 Sekunden und „Testmodus“ mit dem Feld „Testadresse“" /></p>
+<h3 id="ein-workflow-genügt-auf-datei-warten">Ein Workflow genügt: „Auf Datei warten“</h3>
+<p>JTL schreibt die PDF einer Rechnung oft erst einige Sekunden nach dem Start des Workflows. Findet ArpaTools die Datei in diesem
+Moment noch nicht, bricht der Job mit „keine Datei gefunden“ ab. Mit dem Haken <strong>Auf Datei warten</strong> sucht der Job stattdessen
+jede Sekunde noch einmal, bis die PDF da ist und JTL sie fertig geschrieben hat.</p>
+<ul>
+<li>Der Haken ist vorbelegt, die Wartezeit steht auf <strong>10 Sekunden</strong>. Sie können 1 bis 60 Sekunden einstellen.</li>
+<li>Ist die Datei nach Ablauf der Zeit nicht da, verhält sich der Job wie bisher: Fehlermail und Job als fehlgeschlagen. Ist sie
+da, aber noch in Arbeit, steht im Protokoll „still in use“.</li>
+<li>Der Job meldet im Jobby-Protokoll, dass er wartet und nach wie vielen Sekunden er die Datei gefunden hat.</li>
+<li>Das Warten gilt nur, wenn der Job im Filter von „Datei laden“ den Dateinamen aus dem Aufruf verwendet (<code>{param:datei}</code>),
+wie es der Beispieljob tut. Die Interne Prüfung nutzt dieselbe Einstellung.</li>
+</ul>
+<p>Damit brauchen Sie keinen zweiten, späteren Workflow als Nachholversuch. Ein Workflow, der beim Festschreiben der Rechnung
+startet, reicht.</p>
+<h3 id="den-versand-testen-testmodus">Den Versand testen: „Testmodus“</h3>
+<p>Mit dem Haken <strong>Testmodus</strong> lässt sich der Versand ausprobieren, ohne dass eine Mail an einen Kunden geht. Alles andere läuft
+wie im Echtbetrieb: ArpaTools prüft die Rechnung und ermittelt die Empfängeradresse des Kunden mit allen Quellen (eigenes Feld
+am Kunden, Rechnungsadresse, Angabe in der Rechnung, Stammdaten, Weiterleitung). Die Mail geht aber an eine Testadresse.</p>
+<ol>
+<li>Legen Sie in JTL einen <strong>eigenen Workflow nur für den Test</strong> an, den Sie von Hand an einer Rechnung auslösen. Nutzen Sie
+dafür nicht den Workflow, der im Alltag läuft.</li>
+<li>Setzen Sie im Abschnitt „Workflow-Aufruf“ den Haken <strong>Testmodus</strong> und tragen Sie optional eine <strong>Testadresse</strong> ein. Mehrere
+Adressen trennen Sie mit Semikolon oder Komma. Ist die Adresse keine gültige Mailadresse, zeigt der Abschnitt eine Warnung
+statt des Parametertexts.</li>
+<li>Kopieren Sie den Parametertext in den Test-Workflow und lösen Sie ihn an einer Rechnung aus.</li>
+</ol>
+<p><strong>Wer die Testmail bekommt:</strong> die Testadresse, wenn Sie eine eingetragen haben, sonst die Rückfalladresse aus den Einstellungen
+(Abschnitt „Versand“, Feld „Rückfalladresse, wenn die Rechnung keine Käuferadresse hat“; hat die Aktion „E-Rechnung Mailversand“
+eine eigene Rückfalladresse, gilt diese). Die „Rückfalladresse für Prüfberichte“ im Abschnitt „Prüfung“ zählt hier nicht. Ist beides leer, geht keine Mail raus, Sie bekommen eine Fehlermail, und der Job steht als
+fehlgeschlagen.</p>
+<p><strong>Woran Sie die Testmail erkennen:</strong> Der Betreff beginnt mit <code>[TEST, wäre an &lt;Adresse des Kunden&gt;]</code>. So sehen Sie, an wen die
+Mail im Echtbetrieb gegangen wäre. Landete die Rechnung bei der Weiterleitung, steht stattdessen <code>[TEST, Weiterleitung: &lt;Grund&gt;]</code>
+mit dem Grund im Betreff (ohne bekannten Grund nur <code>[TEST, Weiterleitung]</code>). Der Betreff ist auf 255 Zeichen begrenzt, ein sehr langer Betreff wird am Ende gekürzt. Im
+Testmodus geht keine Blindkopie raus.</p>
+<p><strong>Was der Testmodus nicht tut:</strong></p>
+<ul>
+<li>Er trägt kein Maildatum in der Wawi ein. Die Rechnung gilt dort weiter als <strong>nicht versendet</strong>.</li>
+<li>Er legt keinen Eintrag an, der einen zweiten Versand verhindern würde. Löst derselbe Workflow dieselbe Rechnung noch einmal
+aus, geht wieder eine Testmail raus.</li>
+<li>Die Regel „eine Datei je Lauf“ gilt im Test weiter, sobald eine Adresse angegeben ist (auch die Testadresse): Lädt der Lauf mehr als eine Datei, geht nichts an diese Adresse. Nur ohne angegebene Adresse, wenn die Testmail an die hinterlegte Rückfalladresse geht, darf der Lauf mehrere Dateien verschicken.</li>
+</ul>
+<p><strong>Wichtig: Die Rechnung ist nach dem Test noch nicht beim Kunden.</strong> Der Job läuft nach der Testmail normal weiter, die Datei
+landet zum Beispiel im Ablageordner <code>out</code>. Versenden Sie die Rechnung danach <strong>echt</strong>, indem Sie den normalen Workflow für sie
+auslösen. Die Datei im Ablageordner wird dabei ersetzt. Der Testmodus ist deshalb für Testrechnungen oder einen abgestimmten
+Testzeitpunkt gedacht, nicht für den laufenden Betrieb. Im normalen Workflow lassen Sie den Haken aus.</p>
+<h2 id="maildatum-in-der-wawi">Maildatum in der Wawi</h2>
+<p>Verschickt ArpaTools eine Rechnung per Mail an den Kunden, kann es das in der Wawi vermerken, so wie die Wawi es nach einem
+eigenen Versand tut. Die Rechnung bekommt dann in ihrer Ausgabehistorie den Eintrag „per Mail ausgegeben“, und das
+Maildatum ist gesetzt. Als Absender des Eintrags steht der Wawi-Benutzer, den Sie dafür einstellen.</p>
+<h3 id="einstellen">Einstellen</h3>
+<p>In ArpaTools unter E-Rechnung, Einstellungen, Abschnitt „Versand“, ganz unten:</p>
+<ul>
+<li><strong>Versanddatum in der Wawi eintragen</strong>: der Schalter. Er ist zunächst <strong>aus</strong>.</li>
+<li><strong>Wawi-Benutzer für den Versandeintrag</strong>: unter diesem Benutzer steht der Eintrag in der Wawi. Die Auswahl ist nur bei
+eingeschaltetem Schalter aktiv. Wird der Benutzer später in der Wawi gelöscht, trägt ArpaTools nichts mehr ein und
+vermerkt das im Jobby-Protokoll. Die Mail an den Kunden geht trotzdem raus.</li>
+</ul>
+<p><img src="../docs/bilder/erechnung-einstellungen-maildatum.png" alt="Einstellungen E-Rechnung, Abschnitt Versand, mit Mailkonto, Fehlermail, Rückfalladresse, Blindkopie, Sperrfrist, Mailvorlage und ganz unten dem Schalter „Versanddatum in der Wawi eintragen“ und dem Wawi-Benutzer für den Versandeintrag" /></p>
+<h3 id="wenn-der-schalter-aus-ist">Wenn der Schalter aus ist</h3>
+<p>Ist der Schalter aus, setzt ArpaTools kein Maildatum. In der Wawi sieht die Rechnung dann aus, als wäre sie nicht
+versendet. Wer in der Wawi danach noch über „Mailen“ versendet, schickt die Rechnung ein zweites Mal und dabei ungeprüft,
+also womöglich eine ungültige E-Rechnung. Klären Sie deshalb, wer in Ihrem Haus Rechnungen verschickt, bevor Sie den
+Schalter aus lassen.</p>
+<h3 id="wann-arpatools-das-maildatum-setzt">Wann ArpaTools das Maildatum setzt</h3>
+<p>Der Schalter allein reicht nicht. ArpaTools setzt das Maildatum nur, wenn alles davon zutrifft:</p>
+<ul>
+<li>Die Rechnung wurde von der Aktion „E-Rechnung Mailversand“ verschickt, also vom Versandjob. Der Job „Interne Prüfung“
+setzt nie ein Maildatum, er schickt nur den Prüfbericht.</li>
+<li>Die Mail ist wirklich rausgegangen. Bei einem Probelauf, bei einem Fehler beim Senden oder wenn die Mail wegen der
+Sperrfrist nicht noch einmal geschickt wurde, gibt es keinen Eintrag.</li>
+<li>Die Adresse stammt aus der Wawi: aus dem eigenen Feld am Kunden, aus der Rechnungsadresse oder aus den
+Kundenstammdaten. Die Käuferadresse aus der Rechnung selbst (BT-49) nimmt ArpaTools nur, wenn die Rechnung in der Wawi
+nicht gefunden wurde, keine Rechnungsnummer hat oder keine Handelsrechnung ist. In all diesen Fällen gibt es kein
+Maildatum.</li>
+<li>Die Mail ging <strong>nicht</strong> an die Rückfalladresse. Eine Weiterleitung ist kein Versand an den Kunden.</li>
+<li>Die Adresse kam <strong>nicht</strong> aus dem Parameter <code>mailan</code>. Diese Adresse gibt der Workflow von außen vor, oft ist es eine
+interne Adresse oder ein Test. Mit <code>mailan</code> darf der Lauf genau eine Datei laden, sonst geht nichts raus: Lädt
+„Datei laden“ samt Unterjobs mehr als eine Datei, geht keine Rechnung an <code>mailan</code>, auch dann nicht, wenn die Prüfung
+alle bis auf eine anhält. Die Rechnungen kommen dann mit der Fehlermail an die Fehlermail-Adresse und bleiben im Ordner, oder sie landen im
+Fehlerordner, wenn der Job einen hat (wie der Beispiel-Versandjob).
+Mitgezählt wird jedes „Datei laden“ des Laufs, auch eines, das zum Beispiel nur ein Logo oder eine CSV lädt. Übergibt der
+Job seine eine Datei mit „Job starten“ an einen weiteren Job, zählt sie dort nicht ein zweites Mal.
+Ein Job mit <code>mailan</code> lädt deshalb im Filter von „Datei laden“ immer nur die Datei des Aufrufs (<code>{param:datei}</code>). Bei
+einem Filter wie <code>*.pdf</code> mit nur einer Datei im Ordner könnte diese eine Datei trotzdem die Rechnung eines anderen
+Kunden sein.</li>
+<li>Es ist eine Handelsrechnung (Rechnungsart 380 im Feld BT-3). Gutschriften und Korrekturrechnungen kennt die Wawi so
+nicht, für sie gibt es keinen Eintrag.</li>
+<li>Die Rechnung ist in der Wawi eindeutig zu finden: genau eine Rechnung mit dieser Nummer, und der Käufer auf der Rechnung
+passt zur Rechnungsadresse in der Wawi.</li>
+</ul>
+<p>Ist der Schalter an und die Mail beim Kunden, aber eine der Bedingungen fehlt, steht im Jobby-Protokoll, warum kein
+Maildatum gesetzt wurde. Klappt der Eintrag in der Wawi nicht,
+etwa weil die Rechnung gerade gesperrt ist, bleibt die Mail trotzdem verschickt; das Protokoll enthält dann eine Warnung.</p>
+
+    </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Automatisch aus dem Entwicklungs-Backlog erzeugt. Stand: 22. Dezember 2026.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
