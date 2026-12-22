@@ -245,6 +245,26 @@ Sie den Schalter aus. Spalte 17 bleibt dann in jeder Zeile leer, die übrigen Sp
 nicht. Der Schalter ist nach dem Update an, wie bisher. Der Netstock Upload-Job hat dafür eine
 eigene Auswahl in seiner Aktion, auch sie steht nach dem Update auf „Ja“.
 
+**Strategie für Stücklistenväter:** wie Netstock einen Stücklistenartikel plant, also den Artikel,
+der die Stückliste trägt, nicht seine Bestandteile. Netstock nennt diese Kennung Stocking Indicator,
+sie steht in der Datei `stock.csv` in Spalte 16.
+
+- **Stocked (S), wie ein Lagerartikel:** Netstock plant den Stücklistenartikel wie einen eigenen
+  Lagerartikel. So war es bisher, und so steht die Auswahl nach dem Update.
+- **Null-Strategie (Z), Prognose an die Komponenten:** Netstock plant den Stücklistenartikel nicht
+  selbst, sondern gibt seinen Bedarf an die Bestandteile weiter. Diese Einstellung empfiehlt
+  Netstock für Stücklisten.
+- **Obsolete (O), nicht planen:** Netstock plant den Stücklistenartikel gar nicht.
+
+Die neue Kennung geht mit der nächsten Übertragung an Netstock. Einige Stücklistenartikel behalten
+ihre Kennung, ganz gleich, was Sie hier wählen: Ist der Artikel in Ihrer Wawi inaktiv oder nicht
+bestellbar oder ist bei ihm das Feld **Keine Bestellvorschläge** aus der Lagerauswahl angehakt, geht
+er als Obsolete (O). Ist er nicht lagerbestandsführend, geht er als Non-stocked (N).
+
+Der Netstock Upload-Job hat für die Strategie eine eigene Auswahl in seiner Aktion. Nach dem Update
+steht sie auf „Wie in den Netstock-Einstellungen“ und folgt dann dieser Einstellung. Wählen Sie dort
+einen anderen Wert, gilt für diesen Job der Wert aus der Aktion.
+
 ### Lagerauswahl
 
 Hier legen Sie je Lager fest, ob und wie es an Netstock geht. Die Zeile über der Tabelle zeigt, wie
@@ -368,7 +388,8 @@ Worauf es je Job ankommt:
 
 - **Netstock Upload-Job:** Er bringt eigene, feste Einstellungen mit. Was Sie auf den Registerkarten
   **Lagerauswahl** und **Was übertragen wird** eingestellt haben, gilt für ihn nicht; nur die Felder
-  **Warenlager FBA EU** und **Warenlager FBA GB** übernimmt er. Er überträgt nur das erste Lager Ihrer
+  **Warenlager FBA EU** und **Warenlager FBA GB** übernimmt er, dazu die **Strategie für
+  Stücklistenväter**, solange seine Aktion dort „Wie in den Netstock-Einstellungen“ zeigt. Er überträgt nur das erste Lager Ihrer
   Wawi, die Verkäufe der letzten zwei Monate samt laufendem Monat und nur einen Teil der
   Datenpakete: Chargen, offene Kundenbestellungen, offene Artikeltransfers und abgeschlossene
   Einkaufsbestellungen fehlen. Stücklisten gehen mit dem Artikelstamm mit, sobald Ihre Wawi aktive

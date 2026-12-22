@@ -91,11 +91,15 @@ einem Leerzeichen hinten an. Freitext schreiben Sie direkt dazwischen, zum Beisp
 spitzen Klammern durch den Wert der jeweiligen Position.
 
 Für Auftragspositionen stehen zur Verfügung: Auftragsnummer, Externe Auftragsnummer, Auftragsdatum,
-Positionsnummer, Artikelnummer, Positionsname und alle eigenen Felder des Auftrags. Ein eigenes Feld
-erscheint mit dem Wert, den der Auftrag in JTL-Wawi dafür hat; hat er keinen, bleibt die Stelle leer.
+Positionsnummer, Artikelnummer, Herstellernummer (HAN), Positionsname und alle eigenen Felder des
+Auftrags. Ein eigenes Feld erscheint mit dem Wert aus JTL-Wawi. Fehlt der Wert, bleibt die Stelle
+leer.
 Zahlen stehen mit Dezimalkomma, Preise mit zwei Nachkommastellen, Datumsfelder als TT.MM.JJJJ.
 Für Retourenpositionen stehen zur Verfügung: Externe Auftragsnummer, Retourennummer, Retourendatum,
-Positionsnummer, Artikelnummer und Positionsname.
+Positionsnummer, Artikelnummer, Herstellernummer (HAN) und Positionsname.
+
+`<HAN>` setzt die Herstellernummer aus den Artikelstammdaten in JTL-Wawi ein. Bei Artikeln ohne
+Herstellernummer und bei Freitextpositionen bleibt die Stelle leer.
 
 **Lieferscheinfelder.** Rechnen Sie nach Lieferscheinen ab (siehe „Abrechnungsgrundlage“), bietet die
 Liste für Auftragspositionen zusätzlich **Lieferscheinnummer**, **Lieferscheindatum** und
@@ -229,11 +233,35 @@ Sammelrechnung erfasst zu werden.
 Legt global fest, ob beim Erstellen eines Sammelrechnungsauftrags sofort eine Rechnung erzeugt wird,
 ohne JTL-Workflow.
 
+### Workflows auslösen
+
+Legt JTL-Wawi einen Auftrag oder eine Rechnung selbst an, starten die Workflows, die Sie dafür
+eingerichtet haben, etwa eine E-Mail an den Kunden. Ab JTL-Wawi 2.0 legt arpaTools den
+Sammelrechnungsauftrag und die Rechnung direkt in JTL-Wawi an, und dabei startet JTL-Wawi von sich
+aus keinen Workflow. Der Schalter **Workflows auslösen** holt das nach: Nach dem Abrechnen stellt
+arpaTools die Workflows für „Auftrag erstellt" und, wenn eine Rechnung entstanden ist, für „Rechnung
+erstellt" in die Workflow-Warteschlange von JTL-Wawi. Der JTL-Worker führt sie frühestens eine Minute
+später aus, verzögerte Workflows zu der Zeit, die Sie im Workflow eingestellt haben. Damit das
+geschieht, muss der JTL-Worker laufen.
+
+Der Schalter steht in jeder Sammelrechnungs-Konfiguration auf der Registerkarte „Rechnungsaufbau“ und
+gilt nur für diese Konfiguration. Nach dem Update ist er ausgeschaltet, es startet also kein Workflow,
+den Sie nicht selbst einschalten. Die Jobby-Aktion Sammelrechnung folgt der Einstellung der
+Konfiguration, die sie verwendet.
+
+Kann arpaTools einen Workflow nicht in die Warteschlange stellen, etwa weil der Workflow eine
+Zeitsteuerung nutzt, die arpaTools nicht kennt, steht das mit der Nummer des Sammelrechnungsauftrags im
+[Anwendungsprotokoll](/doku/arpatools#einstellungen-und-anwendungsprotokoll). Bei einer unbekannten
+Zeitsteuerung steht die Meldung nur einmal je Lauf, mit der Nummer des ersten Auftrags; der Workflow
+fehlt dann auch bei allen späteren Sammelrechnungsaufträgen desselben Laufs. Die
+Sammelrechnung selbst ist dann trotzdem erstellt; starten Sie den Workflow bei Bedarf in JTL-Wawi von
+Hand. Mit einer JTL-Wawi vor Version 2.0 wirkt der Schalter nicht.
+
 ### Abrechnungsart
 
 Wie detailliert die Sammelrechnungsaufträge erstellt werden:
 - **Positionen auflisten** (Standard): jede einzelne Position mit Menge erscheint in der Sammelrechnung.
-- **Aufträge abrechnen:** nur die Kosten je versendetem Auftrag werden aufgenommen.
+- **Aufträge auflisten:** nur die Kosten je versendetem Auftrag werden aufgenommen.
 - **Einzelaufstellung als CSV-Datei:** im Sammelrechnungsauftrag erscheint nur eine Position, und es wird eine CSV-Datei mit der Auftragsnummer als Dateinamen erzeugt. Ablage: `%AppData%\arpaTools\Sammelrechnung\Profile1\Export`. Bei mehreren Profilen ist der Profilname im Pfad anzupassen.
 
 Da die CSV die Auftragsnummer als Namen trägt, kann sie über einen JTL-Workflow per Mail versendet
@@ -253,6 +281,34 @@ Für diesen Kunden entsteht dann keine Sammelrechnung, seine Aufträge bleiben o
 [Anwendungsprotokoll](/doku/arpatools#einstellungen-und-anwendungsprotokoll) nennt Kunde und Aufträge
 mit einer Warnung. Alle anderen Kunden werden normal abgerechnet. Sollen auch solche Aufträge eine
 Sammelrechnung bekommen, stellen Sie die Option auf „Auflisten".
+
+### Positionshinweis übernehmen
+
+Trägt eine Auftragsposition in JTL-Wawi einen Positionshinweis, also den Hinweistext, den Sie im
+Auftrag an genau dieser Position hinterlegen, können Sie ihn mit in die Sammelrechnung nehmen. Der
+Schalter steht in jeder Sammelrechnungs-Konfiguration auf der Registerkarte „Rechnungsaufbau“ unter
+der Abrechnungsart und gilt nur für diese Konfiguration. Er erscheint nur bei den beiden
+Abrechnungsarten, bei denen er wirkt. Nach dem Update ist er ausgeschaltet; bereits erstellte
+Sammelrechnungen bleiben, wie sie sind. Rechnen Sie nach Lieferscheinen ab, kommt der Hinweis
+ebenfalls von der Auftragsposition.
+
+- **Positionen auflisten:** Der Hinweis steht an der Position des Sammelrechnungsauftrags. Ist
+  „Rechnung erstellen“ eingeschaltet, steht er auch an der Position der Rechnung und damit auf dem
+  gedruckten Beleg, sofern Ihre Druckvorlage den Positionshinweis ausgibt. Erstellen Sie die Rechnung
+  später selbst in JTL-Wawi, legt JTL-Wawi sie aus dem Sammelrechnungsauftrag an; ob der Hinweis
+  dabei auf die Rechnung kommt, entscheidet JTL-Wawi, nicht arpaTools.
+- **Einzelaufstellung als CSV-Datei:** Der Hinweis steht in der CSV-Datei in einer zusätzlichen
+  letzten Spalte `PositionHint`. Ein Hinweis mit Semikolon oder Zeilenumbruch bleibt beim Öffnen in
+  Excel in einer Zelle. Beginnt er mit `=`, `+`, `-` oder `@`, steht in der Datei ein Hochkomma (`'`)
+  davor, damit Excel ihn als Text behandelt und nicht als Formel ausführt. Der Sammelrechnungsauftrag
+  selbst trägt bei dieser Abrechnungsart keinen Hinweis.
+- **Aufträge auflisten:** Hier werden Positionen zusammengefasst, der Schalter erscheint nicht.
+
+Ist der Schalter aus, sieht die CSV-Datei genau so aus wie bisher, ohne die zusätzliche Spalte.
+Retouren tragen keinen Hinweis; ihre Zeile in der CSV-Datei hat eine leere Hinweisspalte. Die
+Jobby-Aktion Sammelrechnung folgt der Einstellung der Konfiguration, die sie verwendet. Mit einer
+JTL-Wawi vor Version 2.0 wird der Schalter ebenfalls angezeigt, wirkt dort aber nur auf die
+CSV-Datei, nicht auf Sammelrechnungsauftrag und Rechnung.
 
 ### Ohne Versand abgeschlossene Aufträge
 

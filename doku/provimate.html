@@ -62,6 +62,11 @@
         <li class="doc-toc-level-2"><a href="#auftragsliste">Auftragsliste</a></li>
         <li class="doc-toc-level-3"><a href="#auftragsliste-anlegen">Auftragsliste anlegen</a></li>
         <li class="doc-toc-level-3"><a href="#anwendungsbeispiel-shopify-coupon">Anwendungsbeispiel: Shopify-Coupon</a></li>
+        <li class="doc-toc-level-2"><a href="#artikellisten">Artikellisten</a></li>
+        <li class="doc-toc-level-3"><a href="#artikelliste-anlegen">Artikelliste anlegen</a></li>
+        <li class="doc-toc-level-3"><a href="#viele-artikel-importieren">Viele Artikel importieren</a></li>
+        <li class="doc-toc-level-3"><a href="#mehrere-listen-für-denselben-artikel">Mehrere Listen für denselben Artikel</a></li>
+        <li class="doc-toc-level-3"><a href="#artikelliste-löschen">Artikelliste löschen</a></li>
         <li class="doc-toc-level-2"><a href="#journal">Journal</a></li>
         <li class="doc-toc-level-3"><a href="#journalübersicht">Journalübersicht</a></li>
         <li class="doc-toc-level-3"><a href="#journalpositionen">Journalpositionen</a></li>
@@ -222,8 +227,8 @@ auf die allgemeine Regel zurück. Halten Sie Regeln möglichst einfach.</p>
 <h3 id="prozentuale-provision-oder-fester-wert">Prozentuale Provision oder fester Wert</h3>
 <p>Eine prozentuale Provision basiert auf dem Netto-Verkaufspreis der einzelnen Rechnungspositionen. Ein
 fester Wert wird bei den Regeln Allgemein, Kundengruppe, Auftragsliste, Auftrag-Coupon und Kunde einmalig
-pro Rechnung gezahlt. Bei den Regeln Warengruppe und Artikel wird der feste Wert pro Position und Menge
-gezahlt.</p>
+pro Rechnung gezahlt. Bei den Regeln Warengruppe, Artikelliste und Artikel wird der feste Wert pro
+Position und Menge gezahlt.</p>
 <p>Regeln werden nach dem Regeltrichter (Allgemein bis Artikel) sowie nach Umsatzwert und „Gültig ab"
 sortiert. Optional lässt sich nach ID sortieren, um eine neue Regel schneller zu finden.</p>
 <p>Regeltypen:</p>
@@ -236,6 +241,15 @@ sortiert. Optional lässt sich nach ID sortieren, um eine neue Regel schneller z
 <li><strong>Kunde:</strong> Provision für bestimmte Kunden.</li>
 <li><strong>Auftragsnummer:</strong> Provision für einen bestimmten Auftrag.</li>
 <li><strong>Warengruppe:</strong> Provision für Artikel einer Warengruppe. Beim festen Betrag zählt die Stückzahl.</li>
+<li><strong>Artikelliste:</strong> Provision für die Artikel einer Artikelliste (siehe Kapitel Artikellisten). Im
+Regelfenster wählen Sie genau eine Liste aus. Die Regel hat kein eigenes Feld für Provisionstyp und
+Wert: Beides kommt aus dem Eintrag des Artikels in der Liste. Eine Regel für den Artikel selbst geht
+vor, die Liste geht einer Warengruppen-Regel vor, beides bei gleichem Provisionstyp: Prozentuale
+Provisionen und feste Werte sucht ProviMate getrennt. Ein prozentualer Eintrag in der Liste ersetzt
+also keine Warengruppen-Regel mit festem Wert, gezahlt werden dann beide. Die Regel greift nur, wenn
+ihr eigener Zeitraum und der Zeitraum der Liste passen und ein eingetragenes „Ab Umsatzwert" erreicht ist. Die Regel lässt
+sich erst anlegen, wenn es mindestens eine Artikelliste gibt, und nur in der neuen Oberfläche
+bearbeiten.</li>
 <li><strong>Artikel:</strong> Provision für bestimmte Artikel. Beim festen Betrag zählt die Stückzahl.</li>
 </ul>
 <h3 id="staffelprovisionen">Staffelprovisionen</h3>
@@ -376,6 +390,71 @@ JTL-Shop, der den Coupon als eigene Position ausweist. Um alle Aufträge mit dem
 <p>ProviMate berücksichtigt ausschließlich bezahlte Rechnungen und nur Produkte, die in JTL-Wawi als
 Artikel angelegt sind. Frei-, Gutschein-, Versand- oder andere Positionstypen fließen nicht in die
 Provisionsabrechnung ein.</p>
+<h2 id="artikellisten">Artikellisten</h2>
+<p>Mit einer Artikelliste geben Sie vielen Artikeln auf einmal eine eigene Provision, jedem Artikel
+seine eigene, und auf Wunsch nur für einen bestimmten Zeitraum, etwa für eine Aktion. Bisher ging eine
+Provision je Artikel nur über eine eigene Regel für jeden einzelnen Artikel. Artikellisten gibt es nur
+in der neuen Oberfläche, die sich über den Hinweis auf dem Dashboard einschalten lässt.</p>
+<h3 id="artikelliste-anlegen">Artikelliste anlegen</h3>
+<p>Öffnen Sie in ProviMate den Bereich <strong>Artikellisten</strong>; er steht zwischen „Auftragslisten" und
+„Gesperrte Artikel". Links stehen Ihre Listen, rechts Bezeichnung, Zeitraum und Artikel der gewählten
+Liste.</p>
+<ol>
+<li>Klicken Sie auf <strong>Liste anlegen</strong>. Die neue Liste erhält einen noch freien Namen, den Sie rechts
+im Feld <strong>Bezeichnung</strong> überschreiben. Jeder Name darf nur einmal vorkommen.</li>
+<li>Tragen Sie bei Bedarf <strong>Gültig ab</strong> und <strong>Gültig bis</strong> ein. Ohne „Gültig bis" ist die Liste eine
+<strong>Standardliste</strong>, mit „Gültig bis" eine <strong>Aktionsliste</strong>. „Gültig bis" darf nicht vor „Gültig ab"
+liegen.</li>
+<li>Klicken Sie auf <strong>Artikel hinzufügen</strong> und wählen Sie in der Artikelsuche einen oder mehrere
+Artikel aus. Neue Artikel stehen mit „Prozentual" und 0 in der Liste.</li>
+<li>Stellen Sie in der Tabelle je Artikel den <strong>Provisionstyp</strong> („Prozentual" oder „Fester Wert") und
+den Wert ein. Ein fester Wert wird je verkauftem Stück gezahlt.</li>
+</ol>
+<blockquote>
+<p><strong>Wichtig:</strong> Ein Wert von 0 bedeutet „keine Provision" dieses Provisionstyps für diesen Artikel.
+ProviMate fällt dann nicht auf eine Warengruppen- oder allgemeine Regel desselben Typs zurück.
+Tragen Sie deshalb für jeden neu hinzugefügten Artikel einen Wert ein, bevor der
+Provisionsberechtigte die Regel „Artikelliste" für diese Liste bekommt; sonst erhält er für diese
+Artikel keine prozentuale Provision mehr, auch nicht aus der Warengruppe. Regeln mit festem Wert
+sind davon nicht berührt, sie zählen getrennt.</p>
+</blockquote>
+<p>Ein eigenes Speichern gibt es nicht: Die Bezeichnung und den Wert in der Tabelle speichert arpaTools,
+sobald Sie das Feld verlassen, den Provisionstyp und den Zeitraum, sobald Sie ihn gewählt haben.
+Mit <strong>Artikel entfernen</strong> nehmen Sie die markierten Artikel nach einer Rückfrage wieder aus der
+Liste.</p>
+<p>Damit ein Provisionsberechtigter Provision aus der Liste erhält, braucht er eine Regel
+<strong>Artikelliste</strong> für genau diese Liste (siehe Provisionsregeln). Soll er mehrere Listen bekommen,
+legen Sie je Liste eine Regel an.</p>
+<h3 id="viele-artikel-importieren">Viele Artikel importieren</h3>
+<p>Über <strong>Importieren</strong> übernehmen Sie Artikel aus einer Textdatei, etwa aus einer Tabellenkalkulation
+als CSV gespeichert. Jede Zeile beschreibt einen Artikel:</p>
+<pre><code>Artikelnummer;Prozent oder Festbetrag;Wert
+</code></pre>
+<p>Zum Beispiel <code>AR-1001;Prozent;7,5</code> oder <code>AR-1002;Festbetrag;2.50</code>. Eine Überschriftenzeile gehört
+nicht hinein. Ein Wert mit Komma wird deutsch gelesen, ohne Komma gilt der Punkt als Dezimalzeichen.
+In der Datei heißen die beiden Provisionstypen „Prozent" und „Festbetrag", Groß- und Kleinschreibung
+spielt keine Rolle. <code>1.234,50</code> wird als eintausendzweihundertvierunddreißig Komma fünfzig gelesen.
+Steht ein Artikel schon in der Liste, übernimmt der Import Provisionstyp und Wert aus der Datei;
+steht er zweimal in der Datei, gilt die spätere Zeile. Zum Schluss meldet arpaTools, wie viele
+Zeilen übernommen wurden (ein doppelter Artikel zählt dabei zweimal) und wie viele Zeilen
+übersprungen sind, getrennt nach Artikelnummern, die JTL-Wawi nicht kennt, und Zeilen, die sich nicht
+lesen ließen.</p>
+<h3 id="mehrere-listen-für-denselben-artikel">Mehrere Listen für denselben Artikel</h3>
+<p>Hat ein Provisionsberechtigter Regeln für mehrere Listen, und steht ein Artikel in mehreren davon,
+die zum Zeitpunkt der Provision gelten, zählt eine einzige.
+Aktionslisten gehen den Standardlisten vor. Innerhalb einer Gruppe gewinnt die obere Liste; die
+Reihenfolge ändern Sie mit <strong>Nach oben</strong> und <strong>Nach unten</strong>. Eine Liste bleibt dabei in ihrer Gruppe.</p>
+<p>Ob eine Liste gilt, entscheidet dasselbe Datum wie bei den übrigen Regeln, also das in den
+Programmeinstellungen unter „Referenzdatum" gewählte, etwa das Bezahldatum der Rechnung. Der Tag „Gültig bis"
+zählt noch mit. Die Übersicht zeigt je Liste, ob sie heute <strong>aktiv</strong>, <strong>geplant</strong> oder <strong>abgelaufen</strong>
+ist. Abgelaufene Listen sind ausgeblendet, bis Sie <strong>Abgelaufene einblenden</strong> setzen. Eine abgelaufene
+Liste zahlt weiter für Rechnungen, deren Referenzdatum in ihren Zeitraum fällt und die noch nicht
+abgerechnet sind, etwa wegen „Referenzdatum älter als (Tage)".</p>
+<h3 id="artikelliste-löschen">Artikelliste löschen</h3>
+<p><strong>Liste löschen</strong> entfernt die gewählte Liste nach einer Rückfrage samt ihren Artikeln. Solange eine Provisionsregel auf
+die Liste zeigt, lässt sie sich nicht löschen; entfernen Sie zuerst die Regel beim
+Provisionsberechtigten. Entfernen Sie Regel und Liste bei einer gerade abgelaufenen Liste erst, wenn
+die Rechnungen aus ihrem Zeitraum abgerechnet sind; sonst entfällt deren Provision aus der Liste.</p>
 <h2 id="journal">Journal</h2>
 <p>Ein Journal ist die Übersicht aller Provisionen eines Provisionsberechtigten in einem Zeitraum. Sobald
 ein Provisionsberechtigter eingerichtet und die erste Regel definiert ist, werden im Hintergrund

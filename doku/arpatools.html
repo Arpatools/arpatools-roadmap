@@ -106,7 +106,10 @@ Links Änderungsverlauf und Download.</p>
 eingerichteten Profile mit Id und Name.</p>
 <ul>
 <li><strong>Hinzufügen:</strong> legt ein neues, leeres Profil an.</li>
-<li><strong>Löschen:</strong> entfernt das gewählte Profil unwiderruflich, inklusive seiner Konfiguration.</li>
+<li><strong>Löschen:</strong> entfernt das gewählte Profil unwiderruflich, inklusive seiner Konfiguration und der
+<a href="jobby.html#laufordner">Laufordner</a> seiner Jobs. Läuft gerade ein Job dieses Profils oder ist eine Datei in
+einem seiner Laufordner geöffnet, bricht arpaTools das Löschen ab, und das Profil bleibt erhalten. Versuchen
+Sie es noch einmal, wenn der Job fertig ist.</li>
 <li><strong>Profil wechseln:</strong> startet arpaTools neu und meldet es im gewählten Profil an. Ein Wechsel im
 laufenden Programm ist nicht möglich, deshalb die Bestätigungsfrage und der Neustart. Ein gerade erst
 angelegtes, aber noch nicht gespeichertes Profil lässt sich nicht direkt anwählen - erst speichern,
@@ -136,6 +139,58 @@ Sie den Verlauf der Programmereignisse, hilfreich bei der Fehlersuche gemeinsam 
 <p>In der neuen Oberfläche legen Sie in den Einstellungen im Reiter <strong>Zugriffsschutz</strong> außerdem fest, welche
 Bereiche sich erst nach einer Anmeldung mit JTL-Wawi-Zugangsdaten öffnen und wer hinein darf (siehe
 <a href="zugriffsschutz.html">Zugriffsschutz</a>).</p>
+<p><strong>Aufbewahrung im Anwendungsprotokoll</strong></p>
+<p>Im <strong>Anwendungsprotokoll</strong> der neuen Oberfläche öffnen Sie mit dem Knopf <strong>Einstellungen</strong> oben im Kopf den Bereich
+für die Aufbewahrung (die klassische Oberfläche hat ihn nicht). <strong>Zurück zum Protokoll</strong> bringt Sie zur Liste zurück.
+Die Meldungen und ihr CSV-Export haben eine Spalte <strong>Lauf</strong> mit der Nummer des Laufs, in dem die Meldung entstand.</p>
+<p><strong>Läufe.</strong> Ein <strong>Lauf</strong> ist ein einzelner Start eines Jobs oder einer Funktion in einem Modul (siehe „Was arpaTools
+aufzeichnet“ weiter unten). Zu jedem Lauf hält arpaTools fest, wann er begann und
+endete, wie er ausging und welche Aktionen beteiligt waren. Das ist der <strong>Eintrag</strong> des Laufs. Seine Nummer steht im
+Fehlerfenster (siehe unten). Dazu legt arpaTools auf dem Computer, auf dem der Job gelaufen ist, einen <strong>Laufordner</strong>
+an, mit den Dateien, die die Aktionen des Jobs bekommen haben (Größengrenze, Platzbedarf und Rechte: <a href="jobby.html#laufordner">Laufordner</a>).
+Läufe von vor dem Update hat arpaTools nicht aufgezeichnet.</p>
+<ul>
+<li><strong>Erfolgreiche Läufe speichern</strong> und <strong>Fehlgeschlagene Läufe speichern:</strong> Ist ein Schalter aus, bleibt von dieser
+Art Lauf weder ein Eintrag noch ein Laufordner zurück. Beide sind standardmäßig an.</li>
+<li><strong>Verlaufseintrag … aufbewahren (Tage)</strong> und <strong>Laufordner … aufbewahren (Tage):</strong> getrennt für erfolgreiche und
+fehlgeschlagene Läufe. Erlaubt sind 1 bis 3650 Tage. Bei einem falschen Wert nennt arpaTools den Bereich, und
+<strong>Speichern</strong> bleibt aus. Standard: Eintrag 30 Tage (erfolgreich) und 90 Tage (fehlgeschlagen), Laufordner jeweils
+7 Tage.</li>
+</ul>
+<p>Abgelaufenes räumt arpaTools bei jedem Start auf und regelmäßig durch den arpaTools-Dienst, falls Sie ihn eingerichtet
+haben (siehe <a href="jobby.html#dienst">Dienst</a>).</p>
+<p><strong>Was arpaTools aufzeichnet.</strong> Neben den Jobs zeichnet arpaTools auch Funktionen auf, die Sie direkt in einem Modul
+starten. Für sie gelten dieselben Schalter und Fristen.</p>
+<ul>
+<li><strong>Jobs in Jobby</strong>, gleich ob Sie sie von Hand starten, der arpaTools-Dienst sie nach Zeitplan ausführt oder ein Aufruf
+über die Kommandozeile. Enthält ein Job eine Aktion von Netstock, SellerLogic, Sammelrechnung oder ProviMate, gehört
+sie zum Lauf dieses Jobs und ist kein zweiter Lauf.</li>
+<li><strong>Funktionen aus der Modulansicht:</strong> in Netstock das Senden und das Holen der Bestellvorschläge, in SellerLogic das
+Senden, in der Sammelrechnung das Erstellen der Rechnungen, in ProviMate das Erzeugen von Gutschriften
+und Abrechnungsberichten aus einer Abrechnung und in SmartSupply der <strong>Import</strong>.
+Jeder Start ist ein eigener Lauf, in der klassischen wie in der neuen Oberfläche.</li>
+<li><strong>Einen Laufordner</strong> bekommen nur Läufe mit eigenen Dateien: Jobs, Netstock (die gesendeten Dateien und die Bestellvorschläge,
+die arpaTools in die Einkaufsliste oder als Lieferantenbestellung übernimmt) und SellerLogic (beim Weg über FTP die
+gesendete Datei und, wenn es welche gab, eine Liste der Artikel mit Problemen). Lädt Netstock die Bestellvorschläge nur
+in einen Ordner herunter, liegt die Datei dort.
+Sammelrechnung, ProviMate und SmartSupply speichern ihre Dateien wie bisher in den Ordnern, die Sie eingestellt haben. Der Lauf vermerkt
+nur, welche Datei wo liegt.</li>
+</ul>
+<p><strong>Meldungen.</strong> Unter <strong>Meldungen aufbewahren (Tage)</strong> legen Sie fest, wie lange die Meldungen des Anwendungsprotokolls
+bleiben. Ältere löscht arpaTools beim nächsten Start. <strong>0</strong> schaltet das Löschen aus. Standard sind 30 Tage. Das Feld
+stand früher im Bildschirm <strong>Einstellungen</strong>.</p>
+<p><strong>Was gilt wo:</strong> Die Einstellungen zu Läufen und Laufordnern gelten an allen Arbeitsplätzen, die dieselbe Datenbank
+nutzen. Die Frist für die Meldungen gilt nur an diesem Computer und für das gewählte Profil. <strong>Speichern</strong> übernimmt
+beides.</p>
+<p><strong>Wichtig: Laufordner enthalten Daten Ihrer Kunden.</strong> Jeder Benutzer dieses Computers darf sie lesen und nach dem Lauf
+auch ändern und löschen (Einzelheiten unter <a href="jobby.html#laufordner">Laufordner</a>). Wählen Sie die Frist für Laufordner
+deshalb nicht länger als nötig. Sie liegen unter <code>%ProgramData%\arpaTools\arpaTools\&lt;Profil&gt;\Läufe</code>.</p>
+<p><strong>Das Fenster bei einem Fehler.</strong> Scheitert ein Job, den Sie in arpaTools starten, erscheint ein Fenster mit dem Grund,
+dem <strong>Fehlercode</strong> und der <strong>Laufnummer</strong>, zum Beispiel „Lauf 12345“. Bekannte Fehler haben einen Code wie
+<code>JOB-FTP-001</code> mit einem kurzen Hilfetext, alle anderen einen Code, der mit <code>ERR-</code> beginnt. Was die Codes bedeuten und
+was Sie prüfen können, steht unter Fehlercodes. Auf die Frage, ob Sie
+die Angaben kopieren möchten, legt <strong>Ja</strong> beides in die Zwischenablage, damit Sie es dem Support nennen können. Konnte
+kein Lauf angelegt werden, etwa weil die Datenbank nicht erreichbar war, steht nur der Code da.</p>
 <h2 id="ftp-zugang-anlegen">FTP-Zugang anlegen</h2>
 <p>Einige Apps tauschen Dateien über einen FTP-Server aus, zum Beispiel Netstock, das Retourenportal oder
 ein Jobby-Job, der die Bestandsliste eines Lieferanten abholt. Den Zugang dazu legen Sie einmal
@@ -146,16 +201,25 @@ Port, Benutzername, Passwort und die Angabe, ob FTP oder SFTP verwendet wird. F�
 Sie diese Daten von Netstock.</p>
 <p><img src="../docs/bilder/jobby-verbindungen.png" alt="Bildschirm Verbindungen mit den Registerkarten FTP-Server, E-Mail-Konten, Drittanbieter-Konten und Datenbanken. Die Registerkarte FTP-Server ist gewählt, oben rechts steht die Schaltfläche Server hinzufügen. Markiert ① Registerkarte FTP-Server, ② Server hinzufügen und ③ Laden." /></p>
 <ol>
-<li>Klicken Sie unten in der Seitenleiste auf <strong>Verbindungen</strong>. Der Bildschirm öffnet sich mit der
-Registerkarte <strong>FTP-Server</strong> ①.</li>
-<li>Klicken Sie oben rechts auf <strong>Server hinzufügen</strong> ②. Rechts öffnet sich der Bereich
-<strong>Serverdaten</strong>.</li>
-<li>Füllen Sie die Felder aus:<ul>
+<li><p>Klicken Sie unten in der Seitenleiste auf <strong>Verbindungen</strong>. Der Bildschirm öffnet sich mit der
+Registerkarte <strong>FTP-Server</strong> ①.</p>
+</li>
+<li><p>Klicken Sie oben rechts auf <strong>Server hinzufügen</strong> ②. Rechts öffnet sich der Bereich
+<strong>Serverdaten</strong>.</p>
+</li>
+<li><p>Füllen Sie die Felder aus:</p>
+<ul>
 <li><strong>Bezeichnung:</strong> ein Name, an dem Sie den Zugang später wiedererkennen, etwa „Netstock". Unter
 diesem Namen erscheint er in den Auswahllisten der Apps und Jobs. Vergeben Sie jeden Namen nur
 einmal, sonst lassen sich zwei Zugänge in der Auswahl nicht auseinanderhalten.</li>
 <li><strong>Protokoll:</strong> <strong>FTP - File Transfer Protocol</strong> oder <strong>SFTP - SSH File Transfer Protocol</strong>, so wie
 es Ihnen der Betreiber genannt hat. Ein neuer Zugang steht auf FTP.</li>
+<li><strong>Verschlüsselung:</strong> nur bei FTP, SFTP bringt seine eigene Verschlüsselung mit. Belassen Sie das
+Feld auf <strong>Automatisch</strong>, wenn Ihnen der Betreiber nichts anderes nennt: arpaTools probiert die
+Varianten dann selbst durch, so wie bisher. Schreibt der Betreiber eine bestimmte Art vor, wählen
+Sie sie hier: <strong>Keine</strong> (unverschlüsselt), <strong>Explizit (FTPES)</strong>, das sich üblicherweise über Port
+21 verbindet und dann auf eine verschlüsselte Verbindung umschaltet, oder <strong>Implizit (FTPS)</strong>, das
+von Anfang an verschlüsselt, üblicherweise über Port 990.</li>
 <li><strong>Server:</strong> nur der Name oder die Adresse des Servers, zum Beispiel <code>ftp.example.com</code>, ohne
 vorangestelltes <code>ftp://</code> oder <code>sftp://</code>.</li>
 <li><strong>Port:</strong> der Port aus Ihren Zugangsdaten. Das Feld steht bei einem neuen Zugang auf 0 und passt
@@ -165,14 +229,29 @@ sich nicht von selbst an das Protokoll an. Üblich sind 21 für FTP und 22 für 
 denn ein Job kann den Pfad je Aktion selbst angeben.</li>
 </ul>
 </li>
-<li>Klicken Sie auf <strong>Prüfen</strong>. arpaTools meldet sich mit den eingetragenen Werten am Server an, auch
+<li><p>Klicken Sie auf <strong>Prüfen</strong>. arpaTools meldet sich mit den eingetragenen Werten am Server an, auch
 wenn sie noch nicht gespeichert sind. Klappt es, erscheint „Verbindung zum FTP-Server erfolgreich."
 Andernfalls nennt die Meldung den Grund, etwa eine abgelehnte Anmeldung (dann Benutzername und
 Passwort prüfen), einen Server, der über den angegebenen Port nicht erreichbar ist, oder ein
 Verzeichnis, das es auf dem Server nicht gibt. Darunter steht die Meldung des Servers im Wortlaut,
-die hilft, falls Sie beim Betreiber nachfragen.</li>
-<li>Klicken Sie auf <strong>Speichern</strong>. Der Bereich schließt sich, und der neue Zugang steht markiert in der
-Liste.</li>
+die hilft, falls Sie beim Betreiber nachfragen.</p>
+<p>Besteht das Zertifikat des Servers die Prüfung nicht, etwa weil es selbst ausgestellt ist, fragt
+arpaTools nach, ob Sie es annehmen wollen. Verlässlich kommt diese Nachfrage nur bei <strong>Explizit
+(FTPES)</strong> oder <strong>Implizit (FTPS)</strong>: Bei <strong>Automatisch</strong> weicht arpaTools auf eine unverschlüsselte
+Verbindung aus, wenn der Server sie zulässt, und die Prüfung gelingt ohne Nachfrage. Soll die
+Verbindung sicher verschlüsselt sein, wählen Sie deshalb die Art, die der Betreiber nennt. Die
+Nachfrage nennt Aussteller, Gültigkeit und den Fingerabdruck (SHA-256). Nehmen Sie das Zertifikat
+nur an, wenn dieser Fingerabdruck mit dem übereinstimmt, den Ihnen der Betreiber nennt. arpaTools
+führt die Prüfung dann sofort noch einmal aus und akzeptiert ab jetzt dieses Zertifikat; jedes
+andere, das die Prüfung nicht besteht, lehnt es weiterhin ab. Unter den Feldern steht danach
+„Angenommenes Zertifikat (SHA-256)" mit dem Fingerabdruck. Tauscht der Betreiber sein Zertifikat
+gegen eines aus, das die Prüfung wieder nicht besteht, klicken Sie auf <strong>Zertifikat vergessen</strong> und
+prüfen erneut. Gespeichert wird das angenommene
+Zertifikat erst mit <strong>Speichern</strong>; <strong>Abbrechen</strong> verwirft es.</p>
+</li>
+<li><p>Klicken Sie auf <strong>Speichern</strong>. Der Bereich schließt sich, und der neue Zugang steht markiert in der
+Liste.</p>
+</li>
 </ol>
 <p><strong>Prüfen</strong> und <strong>Speichern</strong> lassen sich erst anklicken, wenn Bezeichnung, Server, Benutzername und
 Passwort ausgefüllt sind. <strong>Abbrechen</strong> verwirft die Eingaben.</p>

@@ -531,6 +531,63 @@ einem Modul, für das keine gültige Lizenz vorliegt, lässt sie sich auch einze
 Bislang steht der Knopf in der Aktion **JTL-API abrufen** zur Verfügung; weitere Aktionsmasken erhalten
 ihn nach und nach.
 
+## Laufordner
+
+arpaTools bewahrt die Dateien jedes Joblaufs eine Zeit lang auf. Bricht ein Job ab, können Sie damit
+nachsehen, mit welchen Dateien eine Aktion gearbeitet hat. Das gilt auch für Dateien, die ein Download vom
+FTP-Server nach dem Laden dort gelöscht hat.
+
+Die Laufordner liegen auf dem Computer, auf dem der Job gelaufen ist:
+
+```
+C:\ProgramData\arpaTools\arpaTools\<Profil>\Läufe
+```
+
+Windows blendet den Ordner `ProgramData` aus. Geben Sie den Pfad am besten in die Adresszeile des
+Explorers ein und setzen Sie für `<Profil>` den Ordner Ihres Profils ein, zum Beispiel `Profile1`.
+
+Jeder Lauf hat dort einen eigenen Ordner, benannt nach der Nummer des Laufs und der Startzeit, zum Beispiel
+`12345_20261219-060000`. Unter **Schritte** finden Sie je Aktion einen nummerierten Ordner. In **Eingang**
+liegen die Dateien, die die Aktion bekommen hat, in **Ausgang** die Dateien, die sie erzeugt hat. Was eine
+Aktion in einen Ihrer eigenen Ordner speichert, steht nur dort. Das Testen einer einzelnen Aktion legt
+keinen Laufordner an.
+
+Zu welchem Job ein Ordner gehört, steht in der Datei `lauf.json` darin. Öffnen Sie sie mit einem Texteditor:
+Hinter `Title` steht der Name des Jobs.
+
+**Die Laufordner enthalten Kundendaten.** Je nach Job stehen darin Namen, Adressen, Bestellungen oder
+Rechnungen. Alle Benutzer dieses Computers können die Dateien lesen. Das gilt auch für eine Datei aus einem
+Ordner, den sonst nur einzelne Personen öffnen dürfen: Ihre Kopie im Laufordner ist für alle lesbar. Solange
+der Job läuft, ist sein Laufordner vor Änderungen durch andere Benutzer geschützt. Ist der Job fertig, können
+alle Benutzer die Dateien auch ändern und löschen. Bedenken Sie das, wenn sich mehrere Personen an dem Computer anmelden, etwa auf einem
+Terminalserver.
+
+**Wie lange die Dateien bleiben**
+
+- Wie lange ein Laufordner bleibt, stellen Sie getrennt für erfolgreiche und fehlgeschlagene Läufe im
+  Anwendungsprotokoll unter **Einstellungen** ein (siehe
+  [Einstellungen und Anwendungsprotokoll](/doku/arpatools#einstellungen-und-anwendungsprotokoll)). Standard sind
+  sieben Tage. Geprüft wird bei jedem Start von arpaTools und regelmäßig durch den arpaTools Worker.
+- Belegen alle Laufordner eines Computers zusammen mehr als 5 GB, über alle Profile hinweg, löscht arpaTools
+  schon vorher: zuerst die ältesten erfolgreichen Läufe, dann die ältesten fehlgeschlagenen. Weil erst beim
+  nächsten Prüfen aufgeräumt wird und laufende Jobs nie gelöscht werden, kann es zwischendurch mehr sein.
+- Sie können diese Grenze ändern. Öffnen Sie dazu die Datei `C:\ProgramData\arpaTools\verlauf.json` in
+  einem Texteditor und tragen Sie hinter `MaxFolderGigabytes` eine ganze Zahl ab 1 ein. Sie gilt für den
+  ganzen Computer. arpaTools legt die Datei beim ersten Start nach dem Update an. Fehlt sie, gelten 5 GB.
+- Sind auf dem Laufwerk weniger als 2 GB frei, löscht arpaTools Laufordner auch vor Ablauf der eingestellten Frist,
+  die ältesten erfolgreichen zuerst, bis wieder 2 GB frei sind. Füllt etwas anderes das Laufwerk, etwa eine
+  Datensicherung, können dabei **alle** Laufordner abgeschlossener Läufe verschwinden, auch der des letzten
+  fehlgeschlagenen. Halten Sie auf dem Laufwerk deshalb genügend Platz frei.
+- Ein Job, der bei weniger als 2 GB freiem Platz startet, bekommt keinen Laufordner. Auch eine einzelne Datei
+  bewahrt arpaTools nicht auf, wenn danach weniger als 2 GB frei blieben. Der Job läuft in beiden Fällen
+  trotzdem, im Protokoll steht eine Warnung.
+
+Brauchen Sie eine Datei länger, kopieren Sie sie an einen anderen Ort.
+
+**Bitte nicht verknüpfen.** Ist der Ordner `Läufe` oder der Ordner des Profils eine Verknüpfung auf einen
+anderen Ordner (eine sogenannte Junction), benutzt arpaTools ihn nicht. Ihre Jobs laufen dann weiter, aber
+ohne Laufordner, und im Protokoll steht eine Warnung.
+
 ## Jobs übertragen und fertige Vorlagen einspielen
 
 Ein Job, der auf einer Installation läuft, lässt sich auf eine andere übertragen. Und für
@@ -1014,7 +1071,7 @@ Führt eine ausführbare Datei aus, z. B. ein PowerShell-Skript oder eine Batch-
 Parametern.
 
 - **Ausführbare Datei:** Pfad zur auszuführenden Datei.
-- **Parameter-Aufbau:** Parameter mit Platzhaltern, z. B. `##file##`, um die während der Laufzeit verarbeitete Datei zu übergeben.
+- **Parameter-Aufbau:** Parameter mit Platzhaltern, z. B. `##file##`, um die während der Laufzeit verarbeitete Datei zu übergeben. Enthält der Pfad Leerzeichen, setzt arpaTools ihn selbst in Anführungszeichen, und das Programm erhält ihn immer als einen einzigen Parameter. Haben Sie den Platzhalter schon in Anführungszeichen gesetzt (`"##file##"`), bleibt das wirksam und es kommen keine weiteren dazu. In einer Batch-Datei lesen Sie den Pfad mit Tilde ohne Anführungszeichen, also `%~1` statt `%1`.
 - **Zeitlimit für das Programm:** wie viele Minuten das Programm je Aufruf höchstens laufen darf. Läuft es länger, beendet arpaTools es samt der Programme, die es selbst gestartet hat, und der Job bricht mit einem Hinweis im Protokoll ab. Eine neue Aktion ist auf 120 Minuten vorbelegt; bei Aktionen, die schon vorher angelegt waren, ist das Zeitlimit ausgeschaltet, sie warten wie bisher unbegrenzt. Die **Wartezeit** in den Prozesseinstellungen ist etwas anderes: Sie beginnt erst, wenn das Programm beendet ist, und wartet nur auf die Prüfdatei.
 
 ### Sonstiges: Benutzerdefinierte Aktion
