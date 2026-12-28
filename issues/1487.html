@@ -51,7 +51,8 @@
     <div class="prose">
       <p>Auf FTP- und SFTP-Servern können Dateien liegen, deren Name unter Windows nicht erlaubt ist, etwa <code>preise?.csv</code> mit einem Fragezeichen. Lag eine solche Datei im abgefragten Verzeichnis, endete die Aktion „Download von FTP-Server“ in Jobby mit einem Fehler und lud gar keine Datei, auch wenn der eingetragene Dateifilter sie nicht meinte. Dasselbe traf den Abruf der Bestellungen von Netstock und den Abruf der Retouren im Retourenportal.</p>
 <p>Jetzt lädt arpaTools alle übrigen Dateien und überspringt nur die eine. Hätte sie geladen werden sollen, steht ihr Name als Warnung im „Anwendungsprotokoll“ von arpaTools, das in der Seitenleiste steht. Sie bleibt auf dem Server liegen, auch wenn die Aktion geladene Dateien dort löscht.</p>
-<p>Dateien, die wegen des Fehlers liegen geblieben sind, holt der nächste Lauf ab. Wer die übersprungene Datei braucht, benennt sie auf dem Server um. Sonst ist von Hand nichts zu tun.</p>
+<p>Scheitert bei einem FTP-Server die Übertragung einer Datei, endet die Aktion jetzt mit einem Fehler, und die Datei bleibt auf dem Server. Bisher galt sie als geladen und wurde dort gelöscht, wenn das Löschen nach dem Laden eingeschaltet war. Ein Job, der deshalb unbemerkt Dateien verlor, meldet nach dem Update also einen Fehler.</p>
+<p>Dateien, die wegen eines verbotenen Namens liegen geblieben sind, holt der nächste Lauf ab. Wer die übersprungene Datei braucht, benennt sie auf dem Server um. Sonst ist von Hand nichts zu tun.</p>
 
     </div>
   </article>
