@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobs brechen ab, wenn ihr Verzeichnis inzwischen an einen anderen Ort führt – ArpaTools</title>
-<meta name="description" content="In Jobby speichern und löschen drei Aktionen Dateien in einem Verzeichnis, das Sie eintragen: „Daten in Verzeichnis speichern“, „Benutzerdefinierte Aktion“ (Ausgabeverzeichnis) und…">
+<meta name="description" content="In Jobby speichern oder löschen vier Aktionen Dateien in einem Verzeichnis, das Sie eintragen: „Daten in Verzeichnis speichern“, „Benutzerdefinierte Aktion“ (Ausgabeverzeichnis), „…">
 <link rel="canonical" href="https://arpatools.github.io/arpatools-roadmap/issues/1500.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0a0a0a">
@@ -49,8 +49,8 @@
     </p>
     <p class="issue-date">Erstellt am 28. Dezember 2026</p>
     <div class="prose">
-      <p>In Jobby speichern und löschen drei Aktionen Dateien in einem Verzeichnis, das Sie eintragen: „Daten in Verzeichnis speichern“, „Benutzerdefinierte Aktion“ (Ausgabeverzeichnis) und „Job ausführen“ (Übergabeordner). Windows kann unter einem solchen Pfad den Inhalt eines anderen Ordners einblenden, eine sogenannte Verzeichnisverknüpfung. Wurde das Verzeichnis nachträglich durch eine solche Verknüpfung ersetzt, arbeitete der Job ohne Hinweis im anderen Ordner. Jetzt bricht er ab und nennt in der Meldung das Verzeichnis und den neuen Ort.</p>
-<p>Netzlaufwerke und Verknüpfungen, die es beim ersten Lauf des Jobs nach dem Update schon gibt, funktionieren weiter. Wird später eine Verknüpfung eingerichtet oder geändert, tragen Sie den neuen Ordner direkt in der Aktion ein, dann läuft der Job wieder.</p>
+      <p>In Jobby speichern oder löschen vier Aktionen Dateien in einem Verzeichnis, das Sie eintragen: „Daten in Verzeichnis speichern“, „Benutzerdefinierte Aktion“ (Ausgabeverzeichnis), „Job ausführen“ (Übergabeordner) und „Daten aus Verzeichnis laden“, wenn dort „Nach dem Laden löschen“ gewählt ist. Windows kann unter einem solchen Pfad den Inhalt eines anderen Ordners einblenden, eine sogenannte Verzeichnisverknüpfung. Verknüpfungen mit Pfeil auf dem Desktop sind nicht gemeint. Wurde das Verzeichnis nachträglich durch eine Verzeichnisverknüpfung ersetzt, arbeitete der Job ohne Hinweis im anderen Ordner. Jetzt bricht er ab und nennt in der Meldung das Verzeichnis und den neuen Ort.</p>
+<p>Netzlaufwerke sind nicht betroffen, und Verknüpfungen, die es beim ersten Lauf des Jobs nach dem Update schon gibt, funktionieren weiter. Wird später eine Verknüpfung eingerichtet oder geändert, tragen Sie den Ordner, auf den sie zeigt, direkt in der Aktion ein, dann läuft der Job wieder.</p>
 
     </div>
   </article>
