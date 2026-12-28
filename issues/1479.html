@@ -44,13 +44,13 @@
       <span class="badge type-fixed"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>Behoben</span>
       <span class="badge status-closed">Erledigt</span>
       <span class="badge">Sammelrechnung</span>
-      <a class="badge badge-link" href="../changelog.html#v6.1.2">Version 6.1.2</a>
+      <a class="badge badge-link" href="../changelog.html#v7.0.0">Version 7.0.0</a>
       <span class="badge">#1479</span>
     </p>
     <p class="issue-date">Abgeschlossen am 28. Dezember 2026</p>
     <div class="prose">
       <p>Die Jobby-Aktion „Sammelrechnung“ brach mit „order import failed“ ab, und die Wawi meldete dazu, das Element „tbestellpos“ müsse mindestens einmal vorkommen. Das geschah, wenn bei einem Kunden keine Position übrig blieb, zum Beispiel weil alle Positionen 0 € oder 100 % Rabatt hatten und im Sammelrechnungsprofil „Kostenlose Positionen auflisten“ auf „Nein“ stand. Alle weiteren Kunden dieses Laufs blieben dann ebenfalls ohne Rechnung.</p>
-<p>Ab Version 6.1.2 und in 7.0.0 läuft der Job weiter und rechnet die übrigen Kunden ab. Für den Kunden ohne Positionen entsteht keine Sammelrechnung, seine Aufträge bleiben offen, und das Anwendungsprotokoll nennt Kunde und Aufträge. Sollen kostenlose Positionen mit auf die Rechnung, stelle „Kostenlose Positionen auflisten“ auf „Ja“.</p>
+<p>Ab Version 7.0.0 läuft der Job weiter und rechnet die übrigen Kunden ab. Für den Kunden ohne Positionen entsteht keine Sammelrechnung, seine Aufträge bleiben offen, und das Anwendungsprotokoll nennt Kunde und Aufträge. Sollen kostenlose Positionen mit auf die Rechnung, stelle „Kostenlose Positionen auflisten“ auf „Ja“.</p>
 
     </div>
   </article>
