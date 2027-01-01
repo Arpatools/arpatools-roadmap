@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nach einem Abbruch macht die Sammelrechnung jetzt dort weiter, wo sie stand – ArpaTools</title>
+<meta name="description" content="Brach eine Sammelrechnung mitten im Lauf ab, etwa weil die Datenbank der JTL Wawi nicht rechtzeitig antwortete, war die Rechnung manchmal schon angelegt, in den Aufträgen stand sie…">
+<link rel="canonical" href="https://arpatools.github.io/arpatools-roadmap/issues/1569.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preload" href="../assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+  // Vor dem ersten Zeichnen setzen, sonst blitzt das dunkle Standardthema auf.
+  try {
+    var stored = localStorage.getItem('theme');
+    if (stored) document.documentElement.dataset.theme = stored;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-name">ArpaTools</span>
+      <span class="brand-tagline">Roadmap und Änderungsverlauf</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link" href="../index.html">Roadmap</a>
+      <a class="nav-link" href="../changelog.html">Änderungen</a>
+      <a class="nav-link" href="../doku/index.html">Dokumentation</a>
+      <a class="nav-link" href="https://arpatools.com">Website</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Helle Darstellung einschalten"><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="button button-primary button-download" href="https://arpatools-releases.fsn1.your-objectstorage.com/arpatools_7.0.0.msi"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Aktuelle Version herunterladen</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <article class="issue-detail rise">
+    <a class="breadcrumb" href="../index.html"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Roadmap</a>
+    <h1>Nach einem Abbruch macht die Sammelrechnung jetzt dort weiter, wo sie stand</h1>
+    <p class="badges">
+      <span class="badge "><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg>Fehler</span>
+      <span class="badge status-open">Offen</span>
+      <span class="badge">Sammelrechnung</span>
+      <a class="badge badge-link" href="../changelog.html#vnext">Version Next</a>
+      <span class="badge">#1569</span>
+    </p>
+    <p class="issue-date">Erstellt am 01. Januar 2027</p>
+    <div class="prose">
+      <p>Brach eine Sammelrechnung mitten im Lauf ab, etwa weil die Datenbank der JTL-Wawi nicht rechtzeitig antwortete, war die Rechnung manchmal schon angelegt, in den Aufträgen stand sie aber noch nicht. Beim nächsten Lauf konnte dieselbe Ware dann ein zweites Mal berechnet werden. Das galt auch, wenn jemand nach dem Abbruch die Abrechnungsgrundlage von „Lieferscheine“ auf „Aufträge“ zurückgestellt hat.</p>
+<p>Jetzt trägt arpaTools nach einem Abbruch selbst ein, was in den Aufträgen noch fehlt, sobald Sie in der Sammelrechnung die Aufträge laden oder der nächste Jobby-Job läuft. Danach steht nur noch in der Liste, was wirklich nicht berechnet ist.</p>
+<ul>
+<li>Ein Fehler bei einem Kunden hält die übrigen Kunden nicht mehr auf.</li>
+<li>Es rechnet immer nur ein Lauf ab, auch wenn mehrere Arbeitsplätze und Jobby gleichzeitig starten. An einem zweiten Arbeitsplatz erscheint ein Hinweis, ein Jobby-Job wartet.</li>
+<li>Wurde ein Auftrag geändert, während er in der Liste stand, lässt arpaTools ihn aus und nennt seine Nummer. Nach dem Neuladen erscheint er mit dem neuen Betrag.</li>
+</ul>
+<h3>Vor dem Update lesen</h3>
+<p><strong>Aktualisieren Sie alle Arbeitsplätze zusammen</strong>, auch den Rechner, auf dem Jobby läuft. Eine ältere Version erkennt nicht, dass eine neue gerade abrechnet, und kann dieselben Aufträge noch einmal berechnen. Starten Sie Sammelrechnungen erst wieder, wenn überall die neue Version läuft.</p>
+<p><strong>Prüfen Sie Läufe, die schon vor dem Update abgebrochen sind.</strong> Hat so ein Lauf nach Aufträgen abgerechnet, trägt arpaTools für ihn nichts nach. Die betroffenen Aufträge stehen dann weiter in der Liste und würden noch einmal berechnet. Ob und wann ein Lauf fehlgeschlagen ist, sehen Sie im Anwendungsprotokoll. Gab es keinen oder ist er schon geklärt, müssen Sie nichts tun. Sonst schalten Sie Jobby-Jobs mit der Aktion „Sammelrechnung“ vorübergehend aus und gehen für jeden betroffenen Kunden so vor:</p>
+<ol>
+<li>Suchen Sie in der Auftragsübersicht der JTL-Wawi nach Aufträgen der Plattform <code>arpa_Sammelrechnung</code>. Das sind die Sammelaufträge, in denen arpaTools die einzelnen Aufträge eines Kunden zusammenfasst. Den richtigen erkennen Sie am Kunden und am Zeitpunkt des abgebrochenen Laufs. Gibt es keinen, wurde für diesen Kunden nichts berechnet, und Sie sind fertig.</li>
+<li>Laden Sie in arpaTools die Aufträge, ohne sie abzurechnen. Vergleichen Sie Artikel und Mengen dieser Aufträge mit den Positionen im Sammelauftrag.</li>
+<li>Ist ein Auftrag im Sammelauftrag schon enthalten, öffnen Sie ihn in der JTL-Wawi und tragen Sie im Eigenen Feld <code>arpa_rechnungsnummer</code> die Nummer der Rechnung ein, die zum Sammelauftrag gehört. arpaTools berechnet ihn dann nicht noch einmal. Erfassen Sie in diesem Auftrag außerdem eine Zahlung über den offenen Betrag, mit der Zahlungsart des Auftrags und einem Hinweis wie „Mit Sammelrechnung verrechnet“. So bucht es arpaTools sonst selbst, denn bezahlt wird jetzt die Sammelrechnung.</li>
+</ol>
+<p>Gibt es zum Sammelauftrag noch keine Rechnung, oder lässt sich ein Auftrag nicht sicher zuordnen, wenden Sie sich bitte vor dem ersten Lauf an den Support.</p>
+<p><strong>Fehlen nach einem früheren Abbruch Lieferscheine in der Liste?</strong> Hatte ein abgebrochener Lauf sie vor dem Update schon für sich vorgemerkt, bietet arpaTools sie nicht mehr an. Wenden Sie sich dann bitte an den Support.</p>
+
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Automatisch aus dem Entwicklungs-Backlog erzeugt. Stand: 01. Januar 2027.</p>
+  </div>
+</footer>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
