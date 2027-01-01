@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ein Smart Workflow läuft jetzt für jede Zeile einer CSV-Datei – ArpaTools</title>
-<meta name="description" content="Die Jobby Aktion „Smart Workflow ausführen“ rief einen Smart Workflow bisher einmal je Lauf mit festen Werten auf. Wer eine Liste abarbeiten wollte, etwa Seriennummern zu Aufträgen…">
+<title>Smart Workflows: mehr Bereiche der Wawi und Start aus Jobby – ArpaTools</title>
+<meta name="description" content="Smart Workflows ließen sich bisher nur an Artikel, Aufträge, Versand und Rechnungen hängen und nur aus der Wawi starten. Neu dazu kommen Lieferantenbestellungen, Eingangsrechnungen…">
 <link rel="canonical" href="https://arpatools.github.io/arpatools-roadmap/issues/1459.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0a0a0a">
@@ -39,7 +39,7 @@
 
   <article class="issue-detail rise">
     <a class="breadcrumb" href="../index.html"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Roadmap</a>
-    <h1>Ein Smart Workflow läuft jetzt für jede Zeile einer CSV-Datei</h1>
+    <h1>Smart Workflows: mehr Bereiche der Wawi und Start aus Jobby</h1>
     <p class="badges">
       <span class="badge type-feature"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/></svg>Geplant</span>
       <span class="badge status-open">Offen</span>
@@ -49,16 +49,19 @@
     </p>
     <p class="issue-date">Erstellt am 25. Dezember 2026</p>
     <div class="prose">
-      <p>Die Jobby-Aktion „Smart Workflow ausführen“ rief einen Smart Workflow bisher einmal je Lauf mit festen Werten auf. Wer eine Liste abarbeiten wollte, etwa Seriennummern zu Aufträgen aus einer CSV-Datei, brauchte dafür ein eigenes Skript.</p>
-<p>Mit der neuen Einstellung „Für jede Zeile der Datei“ bekommt jede Variable des Smart Workflows eine Spalte der Datei, die eine Jobby-Aktion „Datei laden“ davor liefert. Ist eine Zeile fehlerhaft, wird keine Zeile der Datei geschrieben: Die Datei kommt in den Ordner, der in „Datei laden“ für nicht verarbeitete Dateien eingetragen ist, und im Fehlerordner der Aktion liegt eine Fehlerdatei mit Zeile und Grund. Für Werte, die die Variablen eines Bereichs wie Aufträge nicht abdecken, etwa eine Artikelnummer, legt man im Smart Workflow eigene Textvariablen an.</p>
-<p>Bestehende Aktionen laufen nach dem Update unverändert weiter.</p>
+      <p>Smart Workflows ließen sich bisher nur an Artikel, Aufträge, Versand und Rechnungen hängen und nur aus der Wawi starten.</p>
+<p>Neu dazu kommen Lieferantenbestellungen, Eingangsrechnungen, Kunden, Pakete, Rechnungskorrekturen, Picklisten und Angebote.</p>
+<p>Mit der neuen Jobby-Aktion „Smart Workflow ausführen“ startet auch ein Job einen Smart Workflow, auf Wunsch einmal für jede Zeile einer CSV-Datei. So lassen sich zum Beispiel Seriennummern aus einer Lieferantendatei übernehmen. Ist eine Zeile fehlerhaft, wird aus dieser Datei nichts geschrieben, und eine Fehlerdatei nennt Zeile und Grund. Die Aktion braucht die Lizenzen für Jobby und für Smart Workflows.</p>
+<p>Außerdem kann ein Smart Workflow vor dem Start einige Sekunden warten, bis die Wawi den Vorgang fertig geschrieben hat, und Entwürfe neuer Smart Workflows lassen sich speichern.</p>
+<p>Scheitert ein Smart Workflow, den die Wawi aufruft, schickt arpaTools auf Wunsch eine Mail. Scheitert er weiter, kommt höchstens eine Mail in 24 Stunden, bis Sie die Fehler quittieren. Empfänger und Mailkonto tragen Sie im Expertenmodus unter „Fehlgeschlagen“ ein. Ohne Empfänger kommt keine Mail.</p>
+<p>Bestehende Smart Workflows laufen nach dem Update unverändert weiter.</p>
 
     </div>
   </article>
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Automatisch aus dem Entwicklungs-Backlog erzeugt. Stand: 29. Dezember 2026.</p>
+    <p>Automatisch aus dem Entwicklungs-Backlog erzeugt. Stand: 01. Januar 2027.</p>
   </div>
 </footer>
 <script src="../assets/app.js" defer></script>
